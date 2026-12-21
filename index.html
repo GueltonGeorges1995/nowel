@@ -77,9 +77,11 @@
   nav { text-align: center; margin: .75rem 0 1.5rem; font-variant: small-caps; letter-spacing: .1em; }
   nav a { color: var(--creme); margin: 0 .6rem; text-underline-offset: 3px; }
   nav a:hover, nav a:focus-visible { color: var(--or-clair); }
-  h2 { text-align: center; font-variant: small-caps; letter-spacing: .2em; font-weight: normal; font-size: 1.5rem; color: var(--or-clair); margin: 2rem 0 .5rem; scroll-margin-top: 1rem; }
+  h2 { text-align: center; font-variant: small-caps; letter-spacing: .2em; font-weight: normal; font-size: 1.5rem; color: var(--or-clair); margin: 3.5rem 0 .5rem; scroll-margin-top: 1rem; }
+  h1 + nav + section h2 { margin-top: 2rem; } /* premier jour : pas trop loin du titre */
   .ornement { text-align: center; color: var(--or); margin-bottom: 1rem; }
-  h3 { text-align: center; font-style: italic; font-weight: normal; font-size: 1.2rem; margin: 1.5rem 0 .5rem; }
+  h3 { text-align: center; font-style: italic; font-weight: normal; font-size: 1.2rem; margin: 2.75rem 0 .75rem; }
+  .ornement + h3 { margin-top: 1.25rem; } /* première section d'un jour : collée à l'ornement */
 
   .dish { display: flex; gap: 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px dotted rgba(212, 167, 58, .4); }
   .dish .art { flex: 0 0 72px; height: 72px; border-radius: 50%; background: var(--creme); border: 2px solid var(--or); padding: 8px; }
