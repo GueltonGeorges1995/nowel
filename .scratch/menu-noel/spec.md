@@ -1,6 +1,8 @@
 # Spec : Page web du menu de Noël
 
-Status: ready-for-agent
+Status: resolved
+
+**État au 21/12/2026 : construite et publiée.** La page vit dans `index.html` (fichier unique, à la racine) et est en ligne sur https://gueltongeorges1995.github.io/nowel/ (GitHub Pages, publiée depuis `main`, dépôt `GueltonGeorges1995/nowel`). Toute modification du menu = éditer `index.html`, commiter, pousser sur `main` ; le site se met à jour en ~1 min. Cette spec reste la référence des décisions ; les changements demandés après publication sont consignés dans « Further Notes ».
 
 ## Problem Statement
 
@@ -99,4 +101,8 @@ Une petite page web publique, accessible par un simple lien (`https://gueltongeo
 - Délai : le plus rapidement possible, idéalement partagé avant le réveillon du 24 décembre 2026.
 - Le dessert n'est pas encore définitivement tranché pour le 25 : il est volontairement identique au 24 pour l'instant, et pourra être modifié dans le fichier unique.
 - **Prototype (21/12/2026)** — Question : « à quoi doit ressembler la page ? ». Verdict : variante B « Carte de restaurant », avec décorations latérales centrées autour du menu (retour de l'organisateur : sur grand écran, des décorations aux bords de l'écran paraissaient bizarres ; la page sera aussi vue sur un 34"). Source : branche `prototype/menu-noel-style`, fichier `prototype-menu.html` (`?variant=A|B|C`).
-- Prochaines étapes : construction de la page complète dans le style B (`/implement` ou directe), revue (`/code-review`), puis publication GitHub Pages après feu vert.
+- **Construction (21/12/2026)** : `index.html` construit dans le style B, 19 lignes de plats (24 : 9 apéritif + 2 plat + 2 desserts ; 25 : 1 entrée + 3 plat + 2 desserts), 17 illustrations SVG distinctes. Revue `/code-review` (Standards + Spec) faite ; corrections appliquées : texte agrandi sur très grand écran (`html { font-size: 115% }` ≥ 1800 px), neige derrière le menu, fond fixe sur `body::before` (compatible iPhone), largeur des bandes en variable `--side-w`. Décisions de l'organisateur lors de la revue : ingrédients inventés retirés des descriptions (ciboulette, aneth) ; nom « Toast à la truite fumée » conservé ; carte des restes en texte groupé conservée.
+- **Ajustements après construction** : plus d'espace entre les sections (Apéritif / Plat / Dessert) et entre les deux jours.
+- **Publication (21/12/2026)** : dépôt public `GueltonGeorges1995/nowel`, GitHub Pages depuis `main`. Le compte GitHub bloque les commits portant l'email personnel : le dépôt est configuré localement avec l'email noreply `49947507+GueltonGeorges1995@users.noreply.github.com`.
+- **Changement de menu (21/12/2026)** : « Feuilleté mousse de chorizo et fromage frais » devient « Verrine mousse de chorizo et fromage frais », avec une nouvelle illustration (verre à couches) ; la carte des restes du 25 mentionne désormais les verrines.
+- **Vérification non faite** : rendu à ~375 px (le navigateur sans affichage utilisé pour les captures, Edge, ne descend pas sous ~500 px). À contrôler sur un vrai téléphone.
