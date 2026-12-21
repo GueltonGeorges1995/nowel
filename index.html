@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu de Noël</title>
+<meta name="description" content="Le menu du réveillon du 24 et du repas du 25 décembre.">
+<meta property="og:title" content="Menu de Noël">
+<meta property="og:description" content="Le menu du réveillon du 24 et du repas du 25 décembre.">
+<meta name="theme-color" content="#5e0f17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+  /* ============================================================
+     Menu de Noël — style « carte de restaurant » (cf. spec)
+     Pour modifier un plat : chercher son nom plus bas dans <main>.
+     Attention : les desserts apparaissent deux fois (24 et 25).
+     ============================================================ */
+  :root {
+    --bordeaux: #5e0f17;
+    --bordeaux-clair: #7d1620;
+    --bordeaux-sombre: #3e0a10;
+    --or: #d4a73a;
+    --or-clair: #e9c46a;
+    --creme: #f7ecd5;
+    --side-w: 120px; /* largeur des bandes déco (la tuile fait 4 fois cette hauteur) */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--creme);
+    background-color: var(--bordeaux);
+    padding: 2rem 1rem 3rem;
+  }
+  /* Fond fixe sur un calque dédié (background-attachment: fixed est mal géré sur iPhone) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    /* Semis d'étoiles très discret + dégradé bordeaux */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' fill='%23e9c46a' opacity='.18'%3E%3Ccircle cx='20' cy='30' r='1.5'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='90' r='1.8'/%3E%3Ccircle cx='60' cy='120' r='1.2'/%3E%3Ccircle cx='130' cy='160' r='1'/%3E%3Cpath d='M80 60 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0z'/%3E%3C/svg%3E"),
+      radial-gradient(circle at top, var(--bordeaux-clair), var(--bordeaux-sombre));
+    background-size: 180px 180px, 100% 100%;
+  }
+
+  /* ---------- Bloc centré : [déco] [menu] [déco] ---------- */
+  .layout { display: flex; justify-content: center; align-items: stretch; gap: 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .side {
+    flex: 0 0 var(--side-w);
+    pointer-events: none;
+    opacity: .9;
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: var(--side-w) auto;
+    /* Tuile : houx, boule, étoile, sucre d'orge, flocon */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 480'%3E%3Cg transform='translate(60 50)'%3E%3Cpath d='M0 0 q-22 -14 -38 2 q8 4 4 10 q10 0 12 8 q12 -12 22 -20z' fill='%232f7a3a'/%3E%3Cpath d='M0 0 q22 -14 38 2 q-8 4 -4 10 q-10 0 -12 8 q-12 -12 -22 -20z' fill='%232f7a3a'/%3E%3Ccircle cx='-4' cy='4' r='6' fill='%23d62c36'/%3E%3Ccircle cx='6' cy='6' r='5' fill='%23d62c36'/%3E%3Ccircle cx='1' cy='-4' r='5' fill='%23d62c36'/%3E%3C/g%3E%3Cg transform='translate(60 150)'%3E%3Cline x1='0' y1='-40' x2='0' y2='-22' stroke='%23d4a73a' stroke-width='1.5'/%3E%3Crect x='-6' y='-24' width='12' height='7' rx='2' fill='%23d4a73a'/%3E%3Ccircle cx='0' cy='0' r='18' fill='%23d4a73a'/%3E%3Cpath d='M-18 0 q9 -6 18 0 t18 0' stroke='%237d1620' stroke-width='3' fill='none'/%3E%3Ccircle cx='-6' cy='-7' r='3' fill='%23fff' opacity='.6'/%3E%3C/g%3E%3Cpath transform='translate(60 240)' fill='%23e9c46a' d='M0 -18 L5 -5 L18 -5 L8 3 L12 16 L0 8 L-12 16 L-8 3 L-18 -5 L-5 -5z'/%3E%3Cg transform='translate(60 335)' fill='none' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M-8 30 V-12 a12 12 0 0 1 24 0' stroke='%23fff'/%3E%3Cpath d='M-8 30 V-12 a12 12 0 0 1 24 0' stroke='%23d62c36' stroke-dasharray='6 6'/%3E%3C/g%3E%3Cg transform='translate(60 425)' stroke='%23f7ecd5' stroke-width='2.5' stroke-linecap='round' fill='none' opacity='.85'%3E%3Cpath d='M0 -16 V16 M-14 -8 L14 8 M-14 8 L14 -8 M-4 -12 L0 -8 L4 -12 M-4 12 L0 8 L4 12'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .side.right { background-position: center calc(var(--side-w) * 2); transform: scaleX(-1); } /* décalée d'une demi-tuile */
+
+  /* ---------- La carte du menu ---------- */
+  .sheet {
+    flex: 0 1 640px;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+    background: rgba(62, 10, 16, .55);
+    border: 2px solid var(--or);
+    outline: 1px solid var(--or);
+    outline-offset: 6px;
+    padding: 2.5rem 1.5rem;
+  }
+  h1 { text-align: center; font-weight: normal; font-style: italic; font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--or-clair); }
+  nav { text-align: center; margin: .75rem 0 1.5rem; font-variant: small-caps; letter-spacing: .1em; }
+  nav a { color: var(--creme); margin: 0 .6rem; text-underline-offset: 3px; }
+  nav a:hover, nav a:focus-visible { color: var(--or-clair); }
+  h2 { text-align: center; font-variant: small-caps; letter-spacing: .2em; font-weight: normal; font-size: 1.5rem; color: var(--or-clair); margin: 2rem 0 .5rem; scroll-margin-top: 1rem; }
+  .ornement { text-align: center; color: var(--or); margin-bottom: 1rem; }
+  h3 { text-align: center; font-style: italic; font-weight: normal; font-size: 1.2rem; margin: 1.5rem 0 .5rem; }
+
+  .dish { display: flex; gap: 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px dotted rgba(212, 167, 58, .4); }
+  .dish .art { flex: 0 0 72px; height: 72px; border-radius: 50%; background: var(--creme); border: 2px solid var(--or); padding: 8px; }
+  .dish .art svg { display: block; width: 100%; height: 100%; }
+  .dish h4 { font-weight: normal; font-size: 1.1rem; color: var(--or-clair); }
+  .dish p { font-size: .92rem; opacity: .88; line-height: 1.45; }
+
+  /* ---------- Coins houx (petits écrans) ---------- */
+  .corner { position: absolute; width: 64px; height: 64px; display: none; }
+  .corner.tl { top: -18px; left: -18px; }
+  .corner.tr { top: -18px; right: -18px; transform: scaleX(-1); }
+  .corner.bl { bottom: -18px; left: -18px; transform: scaleY(-1); }
+  .corner.br { bottom: -18px; right: -18px; transform: scale(-1, -1); }
+
+  @media (max-width: 1000px) {
+    .side { display: none; }
+    .corner { display: block; }
+  }
+  @media (max-width: 420px) {
+    body { padding: 1.5rem .75rem 2rem; }
+    .sheet { padding: 2rem 1rem; }
+    .dish .art { flex-basis: 60px; height: 60px; padding: 6px; }
+    h2 { letter-spacing: .12em; }
+  }
+  /* Très grands écrans (ex. 34" ultra-large) : tout grandit un peu */
+  @media (min-width: 1800px) {
+    html { font-size: 115%; }
+    :root { --side-w: 150px; }
+    .layout { max-width: 1300px; gap: 3.5rem; }
+    .sheet { flex-basis: 760px; }
+    .dish .art { flex-basis: 88px; height: 88px; }
+  }
+
+  /* ---------- Neige discrète ---------- */
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; } /* derrière le menu (z-index 2) */
+  .flake { position: absolute; top: -20px; color: #fff; opacity: .6; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(30px, 105vh); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .snow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     Illustrations (définies une fois, réutilisées via <use>)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Feuilleté saucisse-moutarde : roulé doré, saucisse au bout -->
+    <symbol id="i-feuillete-saucisse" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="96" rx="46" ry="8" fill="#000" opacity=".1"/>
+      <rect x="18" y="44" width="84" height="44" rx="22" fill="#e9b45a" stroke="#c98a2e" stroke-width="3"/>
+      <path d="M30 50 Q34 66 30 82 M44 48 Q48 66 44 84 M58 47 Q62 66 58 85 M72 48 Q76 66 72 84 M86 50 Q90 66 86 82" stroke="#c98a2e" stroke-width="2" fill="none"/>
+      <circle cx="102" cy="66" r="13" fill="#c45a4a"/><circle cx="102" cy="66" r="8" fill="#e07a68"/><circle cx="102" cy="66" r="3" fill="#e8c33a"/>
+    </symbol>
+    <!-- Feuilleté chorizo-fromage frais : chausson triangulaire, garniture orangée -->
+    <symbol id="i-feuillete-chorizo" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="46" ry="8" fill="#000" opacity=".1"/>
+      <path d="M16 92 L60 24 L104 92 Z" fill="#e9b45a" stroke="#c98a2e" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M34 88 L60 46 L86 88 Z" fill="#e8743b"/>
+      <path d="M44 80 q6 -8 12 0 q6 -8 12 0 q6 -8 12 0" stroke="#fff6e6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="54" cy="66" r="3" fill="#b8402a"/><circle cx="66" cy="70" r="2.5" fill="#b8402a"/><circle cx="60" cy="58" r="2" fill="#b8402a"/>
+      <path d="M26 88 L94 88" stroke="#c98a2e" stroke-width="2" stroke-dasharray="4 4"/>
+    </symbol>
+    <!-- Feuilleté jambon-emmental : carré feuilleté, jambon rose et fromage -->
+    <symbol id="i-feuillete-jambon" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="44" ry="8" fill="#000" opacity=".1"/>
+      <rect x="22" y="30" width="76" height="62" rx="8" fill="#e9b45a" stroke="#c98a2e" stroke-width="3"/>
+      <path d="M30 48 Q60 36 90 48 L90 62 Q60 50 30 62 Z" fill="#f2a3a3"/>
+      <path d="M30 62 Q60 50 90 62 L90 74 Q60 64 30 74 Z" fill="#f6d55c"/>
+      <circle cx="46" cy="66" r="2.5" fill="#e0b83a"/><circle cx="70" cy="64" r="3" fill="#e0b83a"/><circle cx="82" cy="69" r="2" fill="#e0b83a"/>
+      <path d="M30 40 L90 40 M30 82 L90 82" stroke="#c98a2e" stroke-width="2"/>
+    </symbol>
+    <!-- Toast salade d'œuf -->
+    <symbol id="i-toast-oeuf" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="44" ry="7" fill="#000" opacity=".1"/>
+      <rect x="20" y="40" width="80" height="52" rx="10" fill="#d9a35b"/>
+      <rect x="25" y="45" width="70" height="42" rx="7" fill="#f2d49b"/>
+      <path d="M30 74 q4 -18 18 -14 q6 -12 18 -4 q12 -8 20 6 q6 8 0 16 Z" fill="#fbf3d8"/>
+      <circle cx="44" cy="68" r="4" fill="#f5c842"/><circle cx="62" cy="64" r="5" fill="#f5c842"/><circle cx="76" cy="70" r="3.5" fill="#f5c842"/><circle cx="55" cy="74" r="3" fill="#f5c842"/>
+    </symbol>
+    <!-- Toast pâté à la crème -->
+    <symbol id="i-toast-pate" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="44" ry="7" fill="#000" opacity=".1"/>
+      <rect x="20" y="40" width="80" height="52" rx="10" fill="#d9a35b"/>
+      <rect x="25" y="45" width="70" height="42" rx="7" fill="#f2d49b"/>
+      <rect x="30" y="52" width="60" height="28" rx="6" fill="#b9745a"/>
+      <path d="M34 58 L86 58 M34 66 L86 66 M34 74 L86 74" stroke="#a5634b" stroke-width="1.5"/>
+      <path d="M48 52 q-6 -8 4 -10 q2 -6 8 -2 q8 -2 6 6 q6 4 -2 6 Z" fill="#fffaf0"/>
+      <ellipse cx="78" cy="48" rx="10" ry="4" transform="rotate(-20 78 48)" fill="#5f8a2e"/>
+    </symbol>
+    <!-- Toast à la truite fumée -->
+    <symbol id="i-toast-truite" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="44" ry="7" fill="#000" opacity=".1"/>
+      <rect x="20" y="40" width="80" height="52" rx="10" fill="#d9a35b"/>
+      <rect x="25" y="45" width="70" height="42" rx="7" fill="#f2d49b"/>
+      <path d="M30 70 Q42 52 56 66 Q70 80 86 58 L88 70 Q72 92 56 78 Q42 66 32 82 Z" fill="#f08a6c"/>
+      <path d="M36 68 Q44 60 52 68 M62 72 Q70 76 80 66" stroke="#fbc3ae" stroke-width="2" fill="none"/>
+    </symbol>
+    <!-- Graines : coupelle de graines mélangées -->
+    <symbol id="i-graines" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="44" ry="7" fill="#000" opacity=".1"/>
+      <ellipse cx="60" cy="56" rx="42" ry="12" fill="#c98a5a"/>
+      <path d="M18 56 Q22 94 60 94 Q98 94 102 56 Z" fill="#b5652b"/>
+      <path d="M24 60 Q60 72 96 60" stroke="#9a5222" stroke-width="2" fill="none"/>
+      <g fill="#f1dfb5"><ellipse cx="38" cy="52" rx="5" ry="3" transform="rotate(-20 38 52)"/><ellipse cx="62" cy="48" rx="5" ry="3" transform="rotate(15 62 48)"/><ellipse cx="80" cy="54" rx="5" ry="3" transform="rotate(-10 80 54)"/><ellipse cx="52" cy="58" rx="4" ry="2.5"/></g>
+      <g fill="#7ea84a"><ellipse cx="48" cy="48" rx="5" ry="3" transform="rotate(30 48 48)"/><ellipse cx="72" cy="58" rx="5" ry="3" transform="rotate(-25 72 58)"/><ellipse cx="88" cy="50" rx="4" ry="2.5"/></g>
+      <g fill="#6b4a2e"><circle cx="30" cy="56" r="2.5"/><circle cx="66" cy="54" r="2.5"/><circle cx="58" cy="44" r="2"/><circle cx="92" cy="56" r="2"/></g>
+    </symbol>
+    <!-- Fromage en dés -->
+    <symbol id="i-fromage" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="96" rx="48" ry="10" fill="#a36a3a"/>
+      <ellipse cx="60" cy="92" rx="48" ry="10" fill="#c98a5a"/>
+      <g stroke="#d6a72a" stroke-width="1.5">
+        <path d="M24 60 l12 -6 l14 6 l-12 6 Z" fill="#fbe38a"/><path d="M24 60 v18 l14 6 v-18 Z" fill="#f6d55c"/><path d="M38 66 v18 l12 -6 v-18 Z" fill="#e8c042"/>
+        <path d="M54 52 l12 -6 l14 6 l-12 6 Z" fill="#fbe38a"/><path d="M54 52 v18 l14 6 v-18 Z" fill="#f6d55c"/><path d="M68 58 v18 l12 -6 v-18 Z" fill="#e8c042"/>
+        <path d="M66 74 l12 -6 l14 6 l-12 6 Z" fill="#fbe38a"/><path d="M66 74 v12 l14 6 v-12 Z" fill="#f6d55c"/><path d="M80 80 v12 l12 -6 v-12 Z" fill="#e8c042"/>
+      </g>
+      <circle cx="30" cy="72" r="2" fill="#d6a72a"/><circle cx="62" cy="64" r="2.5" fill="#d6a72a"/>
+      <path d="M60 52 L64 28" stroke="#d4a73a" stroke-width="2.5" stroke-linecap="round"/><circle cx="64" cy="27" r="3.5" fill="#d62c36"/>
+    </symbol>
+    <!-- Bâtonnets de carotte, sauce fromage frais à l'ail -->
+    <symbol id="i-carottes" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="100" rx="48" ry="7" fill="#000" opacity=".1"/>
+      <g stroke-linecap="round" stroke-width="7">
+        <path d="M30 60 L22 22" stroke="#f08a24"/><path d="M38 60 L38 16" stroke="#f7a03c"/><path d="M46 60 L56 20" stroke="#f08a24"/><path d="M42 60 L28 26" stroke="#e57a1a"/>
+      </g>
+      <path d="M20 54 L60 54 L56 98 L24 98 Z" fill="#d6ecf3" opacity=".9"/>
+      <path d="M20 54 L60 54" stroke="#b7d6e0" stroke-width="3"/>
+      <ellipse cx="86" cy="92" rx="22" ry="7" fill="#e7e2d6"/>
+      <path d="M64 80 Q86 100 108 80 Z" fill="#f4efe4"/>
+      <ellipse cx="86" cy="80" rx="22" ry="7" fill="#fffdf6"/>
+      <circle cx="80" cy="79" r="1.5" fill="#5f8a2e"/><circle cx="90" cy="81" r="1.5" fill="#5f8a2e"/><circle cx="86" cy="77" r="1.2" fill="#5f8a2e"/>
+    </symbol>
+    <!-- Croquettes de crevettes -->
+    <symbol id="i-croquettes" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="90" rx="52" ry="14" fill="#dfe7ef"/>
+      <ellipse cx="60" cy="88" rx="44" ry="10" fill="#fff"/>
+      <g fill="#d99a3e" stroke="#b97a26" stroke-width="2">
+        <rect x="22" y="60" width="40" height="22" rx="11" transform="rotate(-12 42 71)"/>
+        <rect x="56" y="58" width="40" height="22" rx="11" transform="rotate(10 76 69)"/>
+        <rect x="38" y="44" width="40" height="22" rx="11"/>
+      </g>
+      <g fill="#b97a26"><circle cx="48" cy="52" r="1.5"/><circle cx="58" cy="56" r="1.5"/><circle cx="68" cy="51" r="1.5"/><circle cx="34" cy="70" r="1.5"/><circle cx="80" cy="68" r="1.5"/></g>
+      <path d="M86 40 q12 -2 14 10 q-2 10 -12 8" stroke="#f08a6c" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M14 80 q4 -12 14 -10 l-6 12 Z" fill="#f6e05a"/>
+    </symbol>
+    <!-- Saint-Jacques -->
+    <symbol id="i-saint-jacques" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="102" rx="44" ry="7" fill="#000" opacity=".1"/>
+      <path d="M60 100 L18 52 Q60 6 102 52 Z" fill="#f4c7a1"/>
+      <path d="M60 100 L18 52 M60 100 L30 38 M60 100 L45 28 M60 100 L60 25 M60 100 L75 28 M60 100 L90 38 M60 100 L102 52" stroke="#e39a6a" stroke-width="3"/>
+      <rect x="50" y="94" width="20" height="10" rx="3" fill="#e39a6a"/>
+      <ellipse cx="60" cy="62" rx="20" ry="14" fill="#fffaf0"/>
+      <ellipse cx="60" cy="58" rx="20" ry="10" fill="#e3b05c"/>
+      <ellipse cx="60" cy="57" rx="14" ry="6" fill="#d08f3c"/>
+      <path d="M44 74 q4 6 10 0 q4 6 10 0 q4 6 10 0" stroke="#3f8a3f" stroke-width="2.5" fill="none"/>
+    </symbol>
+    <!-- Bûches -->
+    <symbol id="i-buche" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="50" ry="8" fill="#000" opacity=".1"/>
+      <rect x="14" y="50" width="84" height="40" rx="8" fill="#6b3d22"/>
+      <path d="M20 58 Q40 54 60 60 T94 58 M20 72 Q44 66 66 74 T94 72 M22 84 Q46 80 70 86" stroke="#4e2a16" stroke-width="2.5" fill="none"/>
+      <ellipse cx="98" cy="70" rx="12" ry="20" fill="#8a5233"/>
+      <path d="M98 70 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12" stroke="#f3e2c4" stroke-width="2.5" fill="none"/>
+      <path d="M14 52 Q20 42 30 48 Q40 40 50 48 Q60 42 70 48 Q80 42 92 50" fill="#fff"/>
+      <path d="M40 40 q-8 -6 -14 2 q8 2 14 -2 M40 40 q8 -6 14 2 q-8 2 -14 -2" fill="#2f7a3a"/>
+      <circle cx="40" cy="42" r="3.5" fill="#c4202b"/><circle cx="44" cy="44" r="3" fill="#c4202b"/>
+    </symbol>
+    <!-- Gâteau noix-chocolat et glace vanille -->
+    <symbol id="i-gateau" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="96" rx="52" ry="12" fill="#dfe7ef"/>
+      <ellipse cx="60" cy="94" rx="44" ry="8" fill="#fff"/>
+      <path d="M14 88 L58 66 L58 92 L14 92 Z" fill="#5a3320"/>
+      <path d="M14 84 L58 62 L58 70 L14 92 Z" fill="#3d2214"/>
+      <path d="M14 88 L58 66" stroke="#3d2214" stroke-width="2"/>
+      <path d="M28 78 q4 -6 8 0 q-4 4 -8 0 Z M42 71 q4 -6 8 0 q-4 4 -8 0 Z" fill="#c9a26b"/>
+      <path d="M70 84 Q68 64 86 62 Q104 64 102 84 Z" fill="#fbf3dc"/>
+      <path d="M70 84 q4 -4 8 0 q4 -4 8 0 q4 -4 8 0 q4 -4 8 0" fill="#f1e4bf"/>
+      <circle cx="80" cy="72" r="1.3" fill="#3d2214"/><circle cx="90" cy="68" r="1.3" fill="#3d2214"/><circle cx="94" cy="76" r="1.3" fill="#3d2214"/>
+      <path d="M90 60 q6 -10 12 -6" stroke="#2f7a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- Restes de l'apéritif : plateau garni -->
+    <symbol id="i-restes" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="74" rx="54" ry="30" fill="#a36a3a"/>
+      <ellipse cx="60" cy="70" rx="54" ry="30" fill="#c98a5a"/>
+      <ellipse cx="60" cy="70" rx="46" ry="24" fill="#d9a06b"/>
+      <rect x="22" y="58" width="26" height="14" rx="7" fill="#e9b45a" stroke="#c98a2e" stroke-width="2"/>
+      <rect x="52" y="50" width="22" height="16" rx="3" fill="#f2d49b" stroke="#d9a35b" stroke-width="2"/>
+      <path d="M55 58 q8 -6 16 2" stroke="#f08a6c" stroke-width="4" fill="none"/>
+      <path d="M78 62 l8 -4 l8 4 l-8 4 Z" fill="#fbe38a"/><path d="M78 62 v8 l8 4 v-8 Z" fill="#f6d55c"/><path d="M86 66 v8 l8 -4 v-8 Z" fill="#e8c042"/>
+      <g stroke-linecap="round" stroke-width="4"><path d="M30 82 L52 78" stroke="#f08a24"/><path d="M32 88 L54 84" stroke="#f7a03c"/></g>
+      <path d="M60 82 L82 76 L66 88 Z" fill="#e9b45a" stroke="#c98a2e" stroke-width="1.5"/>
+      <g fill="#7ea84a"><ellipse cx="88" cy="82" rx="3" ry="2"/><ellipse cx="94" cy="78" rx="3" ry="2"/></g>
+    </symbol>
+    <!-- Dinde sauce champagne -->
+    <symbol id="i-dinde" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="96" rx="52" ry="12" fill="#dfe7ef"/>
+      <ellipse cx="60" cy="94" rx="44" ry="8" fill="#fff"/>
+      <ellipse cx="60" cy="68" rx="36" ry="24" fill="#b5652b"/>
+      <ellipse cx="54" cy="62" rx="22" ry="12" fill="#cf8240"/>
+      <path d="M90 62 Q104 50 110 58 Q108 70 94 74 Z" fill="#b5652b"/><circle cx="111" cy="56" r="5" fill="#fff"/><circle cx="114" cy="60" r="4" fill="#fff"/>
+      <path d="M30 62 Q16 50 10 58 Q12 70 26 74 Z" fill="#b5652b"/><circle cx="9" cy="56" r="5" fill="#fff"/><circle cx="6" cy="60" r="4" fill="#fff"/>
+      <path d="M30 86 q30 8 60 0" stroke="#f3e2b0" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="92" r="5" fill="#3f8a3f"/><circle cx="86" cy="92" r="5" fill="#b3202a"/><circle cx="92" cy="90" r="4" fill="#b3202a"/>
+    </symbol>
+    <!-- Gratin dauphinois -->
+    <symbol id="i-gratin" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="94" rx="50" ry="10" fill="#000" opacity=".1"/>
+      <ellipse cx="60" cy="74" rx="52" ry="24" fill="#b3202a"/>
+      <ellipse cx="60" cy="68" rx="52" ry="22" fill="#d13a3f"/>
+      <ellipse cx="60" cy="68" rx="44" ry="17" fill="#f1d38a"/>
+      <g fill="#c98a2e" opacity=".8"><ellipse cx="42" cy="64" rx="7" ry="3"/><ellipse cx="64" cy="60" rx="8" ry="3"/><ellipse cx="78" cy="70" rx="6" ry="2.5"/><ellipse cx="52" cy="74" rx="5" ry="2"/></g>
+      <path d="M28 70 q16 -6 32 0 q16 6 32 0" stroke="#e0b860" stroke-width="2" fill="none"/>
+      <path d="M8 64 h8 M104 64 h8" stroke="#b3202a" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <!-- Pommes princesses : bouchées de pomme de terre dorées -->
+    <symbol id="i-pommes" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="94" rx="52" ry="12" fill="#dfe7ef"/>
+      <ellipse cx="60" cy="92" rx="44" ry="8" fill="#fff"/>
+      <g stroke="#c98a2e" stroke-width="2">
+        <path d="M22 84 q0 -16 14 -18 q14 2 14 18 Z" fill="#f2c66a"/>
+        <path d="M70 84 q0 -16 14 -18 q14 2 14 18 Z" fill="#f2c66a"/>
+        <path d="M44 74 q0 -20 16 -22 q16 2 16 22 Z" fill="#f6d27c"/>
+      </g>
+      <path d="M28 76 q8 -4 16 0 M76 76 q8 -4 16 0 M50 64 q10 -4 20 0" stroke="#d9a03e" stroke-width="2" fill="none"/>
+      <circle cx="36" cy="66" r="2" fill="#e0a83e"/><circle cx="84" cy="66" r="2" fill="#e0a83e"/><circle cx="60" cy="52" r="2.5" fill="#e0a83e"/>
+      <path d="M56 46 q4 -8 10 -6" stroke="#3f8a3f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- Houx (coins du cadre sur petit écran) -->
+    <symbol id="i-houx" viewBox="0 0 64 64">
+      <path d="M20 20 q-4 -18 16 -16 q-2 6 4 8 q-4 6 0 12 q-12 -2 -20 -4z" fill="#2f7a3a"/>
+      <path d="M20 20 q-18 -4 -16 16 q6 -2 8 4 q6 -4 12 0 q-2 -12 -4 -20z" fill="#2f7a3a"/>
+      <circle cx="20" cy="20" r="5" fill="#d62c36"/><circle cx="28" cy="24" r="4" fill="#d62c36"/><circle cx="24" cy="29" r="4" fill="#d62c36"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="layout">
+  <div class="side left" aria-hidden="true"></div>
+
+  <main class="sheet">
+    <svg class="corner tl" aria-hidden="true"><use href="#i-houx"/></svg>
+    <svg class="corner tr" aria-hidden="true"><use href="#i-houx"/></svg>
+    <svg class="corner bl" aria-hidden="true"><use href="#i-houx"/></svg>
+    <svg class="corner br" aria-hidden="true"><use href="#i-houx"/></svg>
+
+    <h1>Menu de Noël</h1>
+    <nav aria-label="Aller au repas">
+      <a href="#j24">24 décembre</a>
+      <a href="#j25">25 décembre</a>
+    </nav>
+
+    <!-- ===================== 24 DÉCEMBRE ===================== -->
+    <section aria-labelledby="j24">
+      <h2 id="j24">Réveillon du 24 décembre</h2>
+      <div class="ornement" aria-hidden="true">❦ ✦ ❦</div>
+
+      <h3>Apéritif</h3>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-feuillete-saucisse"/></svg></div>
+        <div><h4>Feuilleté saucisse-moutarde</h4>
+        <p>Une pâte feuilletée dorée qui enveloppe une saucisse fondante, relevée d'une touche de moutarde.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-feuillete-chorizo"/></svg></div>
+        <div><h4>Feuilleté mousse de chorizo et fromage frais</h4>
+        <p>Un feuilleté croustillant garni d'une mousse onctueuse où le chorizo épicé rencontre la douceur du fromage frais.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-feuillete-jambon"/></svg></div>
+        <div><h4>Feuilleté jambon-emmental</h4>
+        <p>Le grand classique : jambon et emmental fondu entre deux couches de pâte feuilletée bien dorée.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-toast-oeuf"/></svg></div>
+        <div><h4>Toast salade d'œuf</h4>
+        <p>Pain grillé surmonté d'une salade d'œuf crémeuse.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-toast-pate"/></svg></div>
+        <div><h4>Toast pâté à la crème</h4>
+        <p>Une tranche de pâté à la crème, fin et fondant, posée sur un toast croustillant.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-toast-truite"/></svg></div>
+        <div><h4>Toast à la truite fumée</h4>
+        <p>Pain grillé croustillant et fines lamelles de truite fumée.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-graines"/></svg></div>
+        <div><h4>Graines</h4>
+        <p>Un assortiment de graines salées et grillées à picorer avec l'apéritif.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-fromage"/></svg></div>
+        <div><h4>Fromage en dés</h4>
+        <p>Des petits cubes de fromage à piquer du bout d'un cure-dent.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-carottes"/></svg></div>
+        <div><h4>Bâtonnets de carotte, sauce fromage frais à l'ail</h4>
+        <p>Des bâtonnets de carotte croquants à tremper dans une sauce au fromage frais parfumée à l'ail.</p></div>
+      </article>
+
+      <h3>Plat</h3>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-croquettes"/></svg></div>
+        <div><h4>Croquettes de crevettes</h4>
+        <p>Des croquettes dorées et croustillantes, au cœur moelleux et généreux en crevettes.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-saint-jacques"/></svg></div>
+        <div><h4>Saint-Jacques</h4>
+        <p>Noix de Saint-Jacques juste saisies, nacrées à cœur et dorées en surface.</p></div>
+      </article>
+
+      <h3>Dessert</h3>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-buche"/></svg></div>
+        <div><h4>Bûches</h4>
+        <p>Les incontournables bûches de Noël, roulées et décorées pour finir la soirée en douceur.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-gateau"/></svg></div>
+        <div><h4>Gâteau noix-chocolat et glace vanille</h4>
+        <p>Un gâteau fondant au chocolat et aux noix, servi avec une boule de glace à la vanille.</p></div>
+      </article>
+    </section>
+
+    <!-- ===================== 25 DÉCEMBRE ===================== -->
+    <section aria-labelledby="j25">
+      <h2 id="j25">Repas du 25 décembre</h2>
+      <div class="ornement" aria-hidden="true">❦ ✦ ❦</div>
+
+      <h3>Entrée</h3>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-restes"/></svg></div>
+        <div><h4>Restes de l'apéritif</h4>
+        <p>Les feuilletés, toasts, graines, dés de fromage et bâtonnets de carotte de la veille.</p></div>
+      </article>
+
+      <h3>Plat</h3>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-dinde"/></svg></div>
+        <div><h4>Dinde sauce champagne</h4>
+        <p>Une dinde rôtie dorée, nappée d'une sauce crémeuse au champagne.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-gratin"/></svg></div>
+        <div><h4>Gratin dauphinois</h4>
+        <p>De fines tranches de pommes de terre fondantes, cuites lentement dans la crème, avec un dessus bien gratiné.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-pommes"/></svg></div>
+        <div><h4>Pommes princesses</h4>
+        <p>Des bouchées de pomme de terre dorées, croustillantes à l'extérieur et moelleuses à l'intérieur.</p></div>
+      </article>
+
+      <h3>Dessert</h3>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-buche"/></svg></div>
+        <div><h4>Bûches</h4>
+        <p>Les incontournables bûches de Noël, roulées et décorées pour finir la soirée en douceur.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-gateau"/></svg></div>
+        <div><h4>Gâteau noix-chocolat et glace vanille</h4>
+        <p>Un gâteau fondant au chocolat et aux noix, servi avec une boule de glace à la vanille.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="side right" aria-hidden="true"></div>
+</div>
+
+<div class="snow" aria-hidden="true"></div>
+<script>
+  // Neige discrète : quelques flocons, ignorés si l'appareil demande moins d'animations (CSS).
+  (function () {
+    var snow = document.querySelector('.snow');
+    for (var i = 0; i < 28; i++) {
+      var f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = '❄';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.fontSize = 8 + Math.random() * 10 + 'px';
+      f.style.animationDuration = 10 + Math.random() * 12 + 's';
+      f.style.animationDelay = -Math.random() * 20 + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
