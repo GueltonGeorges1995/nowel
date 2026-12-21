@@ -295,15 +295,32 @@
       <path d="M30 86 q30 8 60 0" stroke="#f3e2b0" stroke-width="5" fill="none" stroke-linecap="round"/>
       <circle cx="34" cy="92" r="5" fill="#3f8a3f"/><circle cx="86" cy="92" r="5" fill="#b3202a"/><circle cx="92" cy="90" r="4" fill="#b3202a"/>
     </symbol>
-    <!-- Gratin dauphinois -->
-    <symbol id="i-gratin" viewBox="0 0 120 120">
-      <ellipse cx="60" cy="94" rx="50" ry="10" fill="#000" opacity=".1"/>
-      <ellipse cx="60" cy="74" rx="52" ry="24" fill="#b3202a"/>
-      <ellipse cx="60" cy="68" rx="52" ry="22" fill="#d13a3f"/>
-      <ellipse cx="60" cy="68" rx="44" ry="17" fill="#f1d38a"/>
-      <g fill="#c98a2e" opacity=".8"><ellipse cx="42" cy="64" rx="7" ry="3"/><ellipse cx="64" cy="60" rx="8" ry="3"/><ellipse cx="78" cy="70" rx="6" ry="2.5"/><ellipse cx="52" cy="74" rx="5" ry="2"/></g>
-      <path d="M28 70 q16 -6 32 0 q16 6 32 0" stroke="#e0b860" stroke-width="2" fill="none"/>
-      <path d="M8 64 h8 M104 64 h8" stroke="#b3202a" stroke-width="6" stroke-linecap="round"/>
+    <!-- Croquettes fraîches de pommes de terre : cylindres panés -->
+    <symbol id="i-croquettes-pdt" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="94" rx="52" ry="12" fill="#dfe7ef"/>
+      <ellipse cx="60" cy="92" rx="44" ry="8" fill="#fff"/>
+      <g stroke="#b97a26" stroke-width="2">
+        <rect x="20" y="66" width="38" height="18" rx="5" fill="#dfa04a"/><ellipse cx="56" cy="75" rx="5" ry="9" fill="#f6dc96"/>
+        <rect x="60" y="66" width="38" height="18" rx="5" fill="#dfa04a"/><ellipse cx="96" cy="75" rx="5" ry="9" fill="#f6dc96"/>
+        <rect x="40" y="48" width="38" height="18" rx="5" fill="#e6ac56"/><ellipse cx="76" cy="57" rx="5" ry="9" fill="#f6dc96"/>
+      </g>
+      <g fill="#b97a26"><circle cx="28" cy="72" r="1.4"/><circle cx="40" cy="78" r="1.4"/><circle cx="48" cy="71" r="1.4"/><circle cx="68" cy="73" r="1.4"/><circle cx="80" cy="79" r="1.4"/><circle cx="86" cy="71" r="1.4"/><circle cx="48" cy="54" r="1.4"/><circle cx="58" cy="60" r="1.4"/><circle cx="66" cy="53" r="1.4"/></g>
+      <path d="M24 60 q4 -10 12 -8 M30 56 q-2 -8 4 -12" stroke="#3f8a3f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- Pommes macaire : galettes dorées poêlées -->
+    <symbol id="i-macaire" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="94" rx="52" ry="12" fill="#dfe7ef"/>
+      <ellipse cx="60" cy="92" rx="44" ry="8" fill="#fff"/>
+      <ellipse cx="42" cy="80" rx="26" ry="11" fill="#b9762c"/>
+      <rect x="16" y="68" width="52" height="12" fill="#b9762c"/>
+      <ellipse cx="42" cy="68" rx="26" ry="11" fill="#e8b257"/>
+      <ellipse cx="78" cy="70" rx="26" ry="11" fill="#a9661f"/>
+      <rect x="52" y="56" width="52" height="14" fill="#a9661f"/>
+      <ellipse cx="78" cy="56" rx="26" ry="11" fill="#e3a446"/>
+      <ellipse cx="78" cy="56" rx="16" ry="6" fill="#d38f32" opacity=".7"/>
+      <ellipse cx="40" cy="67" rx="14" ry="5" fill="#d99a3c" opacity=".6"/>
+      <g stroke="#3f8a3f" stroke-width="2" stroke-linecap="round"><path d="M72 54 l4 -2"/><path d="M82 58 l3 2"/><path d="M86 52 l-3 -2"/><path d="M36 66 l4 -1"/><path d="M46 70 l-3 -2"/></g>
+      <ellipse cx="70" cy="52" rx="4" ry="1.5" fill="#fbe3a0" opacity=".8"/>
     </symbol>
     <!-- Pommes princesses : bouchées de pomme de terre dorées -->
     <symbol id="i-pommes" viewBox="0 0 120 120">
@@ -438,9 +455,14 @@
         <p>Une dinde rôtie dorée, nappée d'une sauce crémeuse au champagne.</p></div>
       </article>
       <article class="dish">
-        <div class="art"><svg aria-hidden="true"><use href="#i-gratin"/></svg></div>
-        <div><h4>Gratin dauphinois</h4>
-        <p>De fines tranches de pommes de terre fondantes, cuites lentement dans la crème, avec un dessus bien gratiné.</p></div>
+        <div class="art"><svg aria-hidden="true"><use href="#i-croquettes-pdt"/></svg></div>
+        <div><h4>Croquettes fraîches de pommes de terre</h4>
+        <p>Des croquettes de purée de pommes de terre panées, dorées et croustillantes, au cœur fondant.</p></div>
+      </article>
+      <article class="dish">
+        <div class="art"><svg aria-hidden="true"><use href="#i-macaire"/></svg></div>
+        <div><h4>Pommes macaire</h4>
+        <p>Des galettes de pommes de terre écrasées, poêlées au beurre jusqu'à former une belle croûte dorée.</p></div>
       </article>
       <article class="dish">
         <div class="art"><svg aria-hidden="true"><use href="#i-pommes"/></svg></div>

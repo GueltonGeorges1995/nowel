@@ -25,7 +25,7 @@ Une petite page web publique, accessible par un simple lien (`https://gueltongeo
 9. En tant que membre de la famille, je veux voir les croquettes de crevettes et les Saint-Jacques comme deux cartes, afin de connaître le plat du réveillon.
 10. En tant que membre de la famille, je veux voir les bûches et le gâteau noix-chocolat avec glace vanille comme cartes de dessert, afin de savoir ce qui nous attend en fin de repas.
 11. En tant que membre de la famille, je veux voir une carte unique « Restes de l'apéritif » en entrée du 25, afin de savoir que l'apéro de la veille revient sans tout répéter.
-12. En tant que membre de la famille, je veux voir la dinde sauce champagne, le gratin dauphinois et les pommes princesses comme cartes du plat du 25, afin de connaître le repas du jour de Noël.
+12. En tant que membre de la famille, je veux voir la dinde sauce champagne, les croquettes fraîches de pommes de terre, les pommes macaire et les pommes princesses comme cartes du plat du 25, afin de connaître le repas du jour de Noël.
 13. En tant que membre de la famille, je veux voir les desserts du 25 affichés en cartes complètes (identiques à ceux du 24), afin d'avoir l'information complète même si le dessert n'est pas encore définitivement tranché.
 14. En tant que membre de la famille, je veux que chaque carte affiche une illustration du plat, afin de visualiser ce que je vais manger.
 15. En tant que membre de la famille, je veux que toutes les illustrations aient le même style, afin que la page soit harmonieuse.
@@ -55,9 +55,9 @@ Une petite page web publique, accessible par un simple lien (`https://gueltongeo
     - Dessert : Bûches · Gâteau noix-chocolat et glace vanille
   - **Repas du 25 décembre**
     - Entrée : Restes de l'apéritif (une seule carte, liste des éléments en texte)
-    - Plat : Dinde sauce champagne · Gratin dauphinois · Pommes princesses
+    - Plat : Dinde sauce champagne · Croquettes fraîches de pommes de terre · Pommes macaire · Pommes princesses (le gratin dauphinois a été remplacé le 21/12)
     - Dessert : Bûches · Gâteau noix-chocolat et glace vanille (cartes complètes, identiques au 24)
-- **Granularité** : une carte par élément du menu. 17 illustrations distinctes (9 apéritif, 2 plat du 24, 2 desserts, 1 restes, 3 plat du 25) ; les desserts du 25 réutilisent les illustrations du 24.
+- **Granularité** : une carte par élément du menu. 18 illustrations distinctes (9 apéritif, 2 plat du 24, 2 desserts, 1 restes, 4 plat du 25) ; les desserts du 25 réutilisent les illustrations du 24.
 - **Illustrations** : SVG dessinés à la main, style flat uniforme, palette festive. Remplaçables au cas par cas par une photo libre de droits si un dessin ne convient pas.
 - **Descriptions** : rédigées par l'agent, 1 à 2 phrases courtes et appétissantes par plat, en français.
 - **Direction visuelle — validée par prototype : « Carte de restaurant »** (variante B, préférée à une grille de cartes et à une frise en zigzag) :
@@ -106,3 +106,4 @@ Une petite page web publique, accessible par un simple lien (`https://gueltongeo
 - **Publication (21/12/2026)** : dépôt public `GueltonGeorges1995/nowel`, GitHub Pages depuis `main`. Le compte GitHub bloque les commits portant l'email personnel : le dépôt est configuré localement avec l'email noreply `49947507+GueltonGeorges1995@users.noreply.github.com`.
 - **Changement de menu (21/12/2026)** : « Feuilleté mousse de chorizo et fromage frais » devient « Verrine mousse de chorizo et fromage frais », avec une nouvelle illustration (verre à couches) ; la carte des restes du 25 mentionne désormais les verrines.
 - **Vérification non faite** : rendu à ~375 px (le navigateur sans affichage utilisé pour les captures, Edge, ne descend pas sous ~500 px). À contrôler sur un vrai téléphone.
+- **Changement de menu (21/12/2026)** : le « Gratin dauphinois » du 25 est remplacé par deux plats, « Croquettes fraîches de pommes de terre » et « Pommes macaire », chacun avec sa propre illustration (cylindres panés ; galettes poêlées). Quantités indiquées par l'organisateur : 10 croquettes, 2 pommes macaire (non affichées sur la page).
