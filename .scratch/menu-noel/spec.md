@@ -17,7 +17,7 @@ Une petite page web publique, accessible par un simple lien (`https://gueltongeo
 3. En tant que membre de la famille, je veux voir le menu du 24 décembre puis celui du 25 décembre, afin de distinguer les deux repas.
 4. En tant que membre de la famille, je veux un petit menu de navigation en haut de page, afin d'aller directement au 24 ou au 25 sans défiler.
 5. En tant que membre de la famille, je veux que chaque repas soit découpé en sections (Apéritif, Plat, Dessert ; Entrée, Plat, Dessert), afin de suivre l'ordre du repas.
-6. En tant que membre de la famille, je veux une carte séparée pour chaque feuilleté (saucisse-moutarde, mousse de chorizo et fromage frais, jambon-emmental), afin de savoir exactement quelles variantes il y aura.
+6. En tant que membre de la famille, je veux une carte séparée pour chaque feuilleté (saucisse-moutarde, jambon-emmental) et pour la verrine mousse de chorizo et fromage frais, afin de savoir exactement ce qu'il y aura.
 7. En tant que membre de la famille, je veux une carte séparée pour chaque toast (salade d'œuf, pâté à la crème, truite fumée), afin de connaître chaque garniture.
 8. En tant que membre de la famille, je veux voir les graines, le fromage en dés et les bâtonnets de carotte sauce fromage frais à l'ail comme cartes distinctes, afin d'avoir le détail complet de l'apéritif.
 9. En tant que membre de la famille, je veux voir les croquettes de crevettes et les Saint-Jacques comme deux cartes, afin de connaître le plat du réveillon.
@@ -48,7 +48,7 @@ Une petite page web publique, accessible par un simple lien (`https://gueltongeo
 - **Structure de page** : une seule page à défilement vertical. En-tête « Menu de Noël », navigation par ancres vers « 24 décembre » et « 25 décembre ». Aucune phrase d'accueil, aucun texte humoristique ajouté.
 - **Contenu du menu** (source de vérité, fourni par l'organisateur) :
   - **Réveillon du 24 décembre**
-    - Apéritif : Feuilleté saucisse-moutarde · Feuilleté mousse de chorizo et fromage frais · Feuilleté jambon-emmental · Toast salade d'œuf · Toast pâté à la crème · Toast truite fumée · Graines · Fromage en dés · Bâtonnets de carotte, sauce fromage frais à l'ail
+    - Apéritif : Feuilleté saucisse-moutarde · Verrine mousse de chorizo et fromage frais (était un feuilleté, changé le 21/12) · Feuilleté jambon-emmental · Toast salade d'œuf · Toast pâté à la crème · Toast truite fumée · Graines · Fromage en dés · Bâtonnets de carotte, sauce fromage frais à l'ail
     - Plat : Croquettes de crevettes · Saint-Jacques
     - Dessert : Bûches · Gâteau noix-chocolat et glace vanille
   - **Repas du 25 décembre**
