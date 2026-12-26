@@ -97,6 +97,15 @@
   .plateau button[aria-disabled="true"] { cursor: default; }
   .plateau svg { display: block; width: 100%; height: 100%; animation: pose .25s ease-out; }
   @keyframes pose { from { transform: scale(.4); opacity: 0; } }
+  /* Case gagnante : le halo est autour de la case, car la Boule est déjà dorée */
+  .plateau .gagnante {
+    position: relative; /* le halo passe devant les cases voisines */
+    background: #fff8e6;
+    border-color: #fff3c4;
+    box-shadow: 0 0 0 4px var(--or-clair), 0 0 26px 8px var(--or-clair);
+    animation: halo .6s ease-in-out 5 alternate; /* nombre impair : finit allumé */
+  }
+  @keyframes halo { from { box-shadow: 0 0 0 1px var(--or-clair), 0 0 6px 0 var(--or-clair); } }
   @media (hover: hover) {
     .plateau button:not([aria-disabled="true"]):hover { background: #fff8e6; border-color: var(--or-clair); }
   }
@@ -156,10 +165,11 @@
   /* ---------- Neige discrète ---------- */
   .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; } /* derrière le cadre (z-index 2) */
   .flake { position: absolute; top: -20px; color: #fff; opacity: .6; animation: fall linear infinite; }
+  .flake.fete { opacity: .9; animation-iteration-count: 1; animation-fill-mode: both; } /* tombe une seule fois */
   @keyframes fall { to { transform: translate(30px, 105vh); } }
   @media (prefers-reduced-motion: reduce) {
     .snow { display: none; }
-    .plateau svg { animation: none; }
+    .plateau svg, .plateau .gagnante { animation: none; }
   }
 </style>
 </head>
@@ -234,6 +244,45 @@
 
 <div class="snow" aria-hidden="true"></div>
 <script>
+  // Neige discrète, masquée si l'appareil demande moins d'animations (CSS).
+  // feterVictoire() la renforce pendant quelques secondes.
+  var feterVictoire = (function () {
+    var DEPART_MAX = 2.5, CHUTE_MIN = 2.5, CHUTE_MAX = 4.5; // flocons de fête, en secondes
+    var snow = document.querySelector('.snow');
+    var floconsDeFete = [];
+    var finDeFete;
+
+    function ajouterFlocon(taille, duree, delai) {
+      var f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = '❄';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.fontSize = taille + 'px';
+      f.style.animationDuration = duree + 's';
+      f.style.animationDelay = delai + 's';
+      snow.appendChild(f);
+      return f;
+    }
+
+    function rangerLaFete() {
+      clearTimeout(finDeFete);
+      floconsDeFete.forEach(function (f) { f.remove(); });
+      floconsDeFete = [];
+    }
+
+    for (var i = 0; i < 28; i++) ajouterFlocon(8 + Math.random() * 10, 10 + Math.random() * 12, -Math.random() * 20);
+
+    return function () {
+      rangerLaFete(); // deux victoires rapprochées ne cumulent pas leurs flocons
+      for (var i = 0; i < 90; i++) {
+        var f = ajouterFlocon(10 + Math.random() * 10, CHUTE_MIN + Math.random() * (CHUTE_MAX - CHUTE_MIN), Math.random() * DEPART_MAX);
+        f.classList.add('fete');
+        floconsDeFete.push(f);
+      }
+      finDeFete = setTimeout(rangerLaFete, (DEPART_MAX + CHUTE_MAX) * 1000);
+    };
+  })();
+
   // Le jeu. Une case vaut null, 'joueur' ou 'ordinateur' ; elles sont numérotées de 0 à 8, ligne par ligne.
   (function () {
     var ALIGNEMENTS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
@@ -288,9 +337,18 @@
       boutons[i].setAttribute('aria-disabled', String(Boolean(pion)));
     }
 
-    function aGagne(qui) {
-      return ALIGNEMENTS.some(function (a) {
+    function alignementsDe(qui) {
+      return ALIGNEMENTS.filter(function (a) {
         return a.every(function (i) { return cases[i] === qui; });
+      });
+    }
+
+    function aGagne(qui) { return alignementsDe(qui).length > 0; }
+
+    // Un dernier coup peut compléter deux alignements : les deux s'illuminent
+    function illuminer(qui) {
+      alignementsDe(qui).forEach(function (a) {
+        a.forEach(function (i) { boutons[i].classList.add('gagnante'); });
       });
     }
 
@@ -335,8 +393,10 @@
       afficherCase(i);
       annonce.textContent = qui === 'ordinateur' ? "L'Ordinateur joue " + position(i) + '.' : '';
       // La victoire d'abord : un alignement sur la neuvième case n'est pas une égalité
-      if (aGagne(qui)) terminer(qui === 'joueur' ? FINS.victoire : FINS.defaite);
-      else if (!casesVides().length) terminer(FINS.egalite);
+      if (aGagne(qui)) {
+        illuminer(qui);
+        terminer(qui === 'joueur' ? FINS.victoire : FINS.defaite);
+      } else if (!casesVides().length) terminer(FINS.egalite);
       else donnerLeTour(adversaire(qui));
     }
 
@@ -359,6 +419,7 @@
       afficherScore();
       boutons.forEach(function (b) { b.setAttribute('aria-disabled', 'true'); });
       rejouer.hidden = false;
+      if (fin === FINS.victoire) feterVictoire();
     }
 
     // Une Partie en cours est abandonnée sans compter, et le Score repart à zéro
@@ -373,7 +434,10 @@
     function nouvellePartie() {
       clearTimeout(attente);
       cases = Array(9).fill(null);
-      boutons.forEach(function (b, i) { afficherCase(i); });
+      boutons.forEach(function (b, i) {
+        b.classList.remove('gagnante');
+        afficherCase(i);
+      });
       annonce.textContent = '';
       resultat.textContent = '';
       rejouer.hidden = true;
@@ -397,21 +461,6 @@
       plateau.focus(); // le bouton disparaît : le focus ne doit pas se perdre
     });
     choisirNiveau(document.querySelector('.niveaux input:checked').value);
-  })();
-
-  // Neige discrète : quelques flocons, ignorés si l'appareil demande moins d'animations (CSS).
-  (function () {
-    var snow = document.querySelector('.snow');
-    for (var i = 0; i < 28; i++) {
-      var f = document.createElement('span');
-      f.className = 'flake';
-      f.textContent = '❄';
-      f.style.left = Math.random() * 100 + '%';
-      f.style.fontSize = 8 + Math.random() * 10 + 'px';
-      f.style.animationDuration = 10 + Math.random() * 12 + 's';
-      f.style.animationDelay = -Math.random() * 20 + 's';
-      snow.appendChild(f);
-    }
   })();
 </script>
 </body>
