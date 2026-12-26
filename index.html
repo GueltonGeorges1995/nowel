@@ -74,6 +74,13 @@
   h1 { text-align: center; font-weight: normal; font-style: italic; font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--or-clair); }
   .ornement { text-align: center; color: var(--or); margin: .5rem 0 1.5rem; }
 
+  /* ---------- Choix du Niveau ---------- */
+  .niveaux { display: flex; justify-content: center; gap: .5rem; border: 0; margin-bottom: 1.5rem; }
+  .niveaux label { position: relative; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .niveaux input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .niveaux span { display: block; padding: .7rem 1rem; line-height: 1.4rem; border: 2px solid var(--or); border-radius: 2rem; color: var(--or-clair); }
+  .niveaux input:checked + span { background: var(--or-clair); color: var(--bordeaux-sombre); }
+
   /* ---------- Plateau ---------- */
   .plateau { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: min(100%, 24rem); margin: 0 auto; }
   .plateau button {
@@ -93,7 +100,7 @@
   @media (hover: hover) {
     .plateau button:not([aria-disabled="true"]):hover { background: #fff8e6; border-color: var(--or-clair); }
   }
-  .plateau:focus-visible, .plateau button:focus-visible, #rejouer:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .plateau:focus-visible, .plateau button:focus-visible, #rejouer:focus-visible, .niveaux input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
 
   /* ---------- Fin de Partie : place réservée, le plateau ne bouge pas ---------- */
   .message { min-height: 2.6rem; margin: 1.25rem 0 .75rem; text-align: center; font-style: italic; font-size: 1.8rem; line-height: 2.6rem; color: var(--or-clair); }
@@ -111,6 +118,13 @@
     touch-action: manipulation;
   }
   #rejouer[hidden] { visibility: hidden; }
+
+  /* ---------- Score ---------- */
+  .score { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; text-align: center; }
+  .score div { display: flex; flex-direction: column-reverse; }
+  .score dt { font-style: italic; }
+  .score dd { font-size: 1.6rem; color: var(--or-clair); }
+
   .lecteur-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* ---------- Coins houx (petits écrans) ---------- */
@@ -195,10 +209,24 @@
     <h1>Morpion de Noël</h1>
     <div class="ornement" aria-hidden="true">❦ ✦ ❦</div>
 
+    <!-- autocomplete="off" : au rechargement, le navigateur ne doit pas rétablir un autre Niveau que Moyen -->
+    <fieldset class="niveaux">
+      <legend class="lecteur-ecran">Niveau</legend>
+      <label><input type="radio" name="niveau" value="facile" autocomplete="off"><span>Facile</span></label>
+      <label><input type="radio" name="niveau" value="moyen" autocomplete="off" checked><span>Moyen</span></label>
+      <label><input type="radio" name="niveau" value="imbattable" autocomplete="off"><span>Imbattable</span></label>
+    </fieldset>
+
     <div class="plateau" role="group" aria-label="Plateau" tabindex="-1"></div>
 
     <p class="message" role="status"><span id="annonce" class="lecteur-ecran"></span> <span id="resultat"></span></p>
     <button type="button" id="rejouer" hidden>Rejouer</button>
+
+    <dl class="score" role="group" aria-label="Score">
+      <div><dt>Victoires</dt><dd id="victoires"></dd></div>
+      <div><dt>Égalités</dt><dd id="egalites"></dd></div>
+      <div><dt>Défaites</dt><dd id="defaites"></dd></div>
+    </dl>
   </main>
 
   <div class="side right" aria-hidden="true"></div>
@@ -215,13 +243,37 @@
       ordinateur: { nom: 'Boule', dessin: 'i-boule' }
     };
 
+    var CHANCE_DE_BLOQUER = 0.75; // au Niveau Moyen
+
+    // Pour chaque Niveau, la case que choisit l'Ordinateur
+    var NIVEAUX = {
+      facile: function () { return auHasard(casesVides()); },
+      moyen: function () {
+        var gagnantes = casesGagnantes('ordinateur');
+        if (gagnantes.length) return auHasard(gagnantes);
+        var menaces = casesGagnantes('joueur');
+        if (menaces.length && Math.random() < CHANCE_DE_BLOQUER) return auHasard(menaces);
+        return auHasard(casesVides());
+      },
+      imbattable: function () { return auHasard(meilleursCoups('ordinateur').coups); }
+    };
+
+    // Pour chaque fin de Partie, le message et la ligne du Score (id dans la page)
+    var FINS = {
+      victoire: { message: 'Gagné !', compteur: 'victoires' },
+      egalite: { message: 'Égalité !', compteur: 'egalites' },
+      defaite: { message: 'Perdu !', compteur: 'defaites' }
+    };
+
     var plateau = document.querySelector('.plateau');
     var annonce = document.getElementById('annonce');
     var resultat = document.getElementById('resultat');
     var rejouer = document.getElementById('rejouer');
     var boutons = [];
     var cases, tour; // tour : 'joueur', 'ordinateur' ou null quand la Partie est finie
-    var premier = 'joueur';
+    var premier, niveau;
+    var score; // en mémoire seulement : { victoires, egalites, defaites }
+    var attente; // minuterie du prochain coup de l'Ordinateur
 
     function adversaire(qui) { return qui === 'joueur' ? 'ordinateur' : 'joueur'; }
     function position(i) { return 'ligne ' + (Math.floor(i / 3) + 1) + ', colonne ' + (i % 3 + 1); }
@@ -246,36 +298,80 @@
       return boutons.map(function (_, i) { return i; }).filter(function (i) { return !cases[i]; });
     }
 
+    function auHasard(liste) { return liste[Math.floor(Math.random() * liste.length)]; }
+
+    // Les cases vides où `qui` alignerait trois Pions
+    function casesGagnantes(qui) {
+      return casesVides().filter(function (i) {
+        cases[i] = qui;
+        var gagne = aGagne(qui);
+        cases[i] = null;
+        return gagne;
+      });
+    }
+
+    // Minimax : les meilleures cases pour `qui`, et ce qu'elles valent si chacun joue parfaitement.
+    // Valeur positive : `qui` gagne ; négative : il perd ; 0 : égalité. Plus la fin est proche, plus elle compte.
+    function meilleursCoups(qui) {
+      var vides = casesVides();
+      // Plateau vide : toutes les cases mènent à l'égalité, inutile de parcourir toutes les Parties
+      if (vides.length === 9) return { valeur: 0, coups: vides };
+      var meilleur = { valeur: -Infinity, coups: [] };
+      vides.forEach(function (i) {
+        cases[i] = qui;
+        var valeur = aGagne(qui) ? vides.length
+          : vides.length === 1 ? 0
+          : -meilleursCoups(adversaire(qui)).valeur;
+        cases[i] = null;
+        if (valeur > meilleur.valeur) meilleur = { valeur: valeur, coups: [i] };
+        else if (valeur === meilleur.valeur) meilleur.coups.push(i);
+      });
+      return meilleur;
+    }
+
     function poser(i) {
       var qui = tour;
       cases[i] = qui;
       afficherCase(i);
       annonce.textContent = qui === 'ordinateur' ? "L'Ordinateur joue " + position(i) + '.' : '';
       // La victoire d'abord : un alignement sur la neuvième case n'est pas une égalité
-      if (aGagne(qui)) terminer(qui === 'joueur' ? 'Gagné !' : 'Perdu !');
-      else if (!casesVides().length) terminer('Égalité !');
+      if (aGagne(qui)) terminer(qui === 'joueur' ? FINS.victoire : FINS.defaite);
+      else if (!casesVides().length) terminer(FINS.egalite);
       else donnerLeTour(adversaire(qui));
     }
 
     function donnerLeTour(qui) {
       tour = qui;
-      if (qui === 'ordinateur') setTimeout(jouerOrdinateur, DELAI_ORDINATEUR);
+      if (qui === 'ordinateur') attente = setTimeout(function () { poser(NIVEAUX[niveau]()); }, DELAI_ORDINATEUR);
     }
 
-    function jouerOrdinateur() {
-      var vides = casesVides();
-      poser(vides[Math.floor(Math.random() * vides.length)]);
+    function afficherScore() {
+      Object.keys(score).forEach(function (compteur) {
+        document.getElementById(compteur).textContent = score[compteur];
+      });
     }
 
-    function terminer(message) {
+    function terminer(fin) {
       tour = null;
       premier = adversaire(premier);
-      resultat.textContent = message;
+      resultat.textContent = fin.message;
+      score[fin.compteur]++;
+      afficherScore();
       boutons.forEach(function (b) { b.setAttribute('aria-disabled', 'true'); });
       rejouer.hidden = false;
     }
 
+    // Une Partie en cours est abandonnée sans compter, et le Score repart à zéro
+    function choisirNiveau(choix) {
+      niveau = choix;
+      score = { victoires: 0, egalites: 0, defaites: 0 };
+      afficherScore();
+      premier = 'joueur';
+      nouvellePartie();
+    }
+
     function nouvellePartie() {
+      clearTimeout(attente);
       cases = Array(9).fill(null);
       boutons.forEach(function (b, i) { afficherCase(i); });
       annonce.textContent = '';
@@ -293,11 +389,14 @@
       boutons.push(bouton);
       plateau.appendChild(bouton);
     }
+    document.querySelector('.niveaux').addEventListener('change', function (e) {
+      choisirNiveau(e.target.value);
+    });
     rejouer.addEventListener('click', function () {
       nouvellePartie();
       plateau.focus(); // le bouton disparaît : le focus ne doit pas se perdre
     });
-    nouvellePartie();
+    choisirNiveau(document.querySelector('.niveaux input:checked').value);
   })();
 
   // Neige discrète : quelques flocons, ignorés si l'appareil demande moins d'animations (CSS).
